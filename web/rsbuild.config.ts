@@ -25,8 +25,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/': {
-        target: 'https://zlbb.faendir.com',
-        // target: 'http://localhost:8080',
+        target: 'https://lb.novae.observer',
         bypass(request) {
           return request.headers['x-zlbb-api'] === 'true' ? undefined : true;
         },
