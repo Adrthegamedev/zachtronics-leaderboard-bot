@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022
+ * Copyright (c) 2026
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,6 +24,7 @@ import com.faendir.zachtronics.bot.om.model.OmPuzzle
 import com.faendir.zachtronics.bot.om.model.OmRecord
 import com.faendir.zachtronics.bot.om.omPuzzleOptionBuilder
 import com.faendir.zachtronics.bot.om.repository.OmSolutionRepository
+import com.faendir.zachtronics.bot.utils.Markdown
 import com.faendir.zachtronics.bot.utils.fuzzyMatch
 import discord4j.core.event.domain.interaction.ChatInputInteractionEvent
 import org.springframework.stereotype.Component
@@ -53,5 +54,7 @@ class OmShowCommand(override val repository: OmSolutionRepository) :
             ?: throw IllegalArgumentException("Category ${categories.first().displayName} does not support ${puzzle.displayName}")
         return puzzle to filtered.first()
     }
-}
 
+    override fun extraLines(record: OmRecord): List<String> =
+        record.comment?.let { listOf("**Comment:**", Markdown.escape(it)) } ?: emptyList()
+}
